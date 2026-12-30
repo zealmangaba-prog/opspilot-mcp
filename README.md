@@ -1,6 +1,9 @@
 # OpsPilot MCP
 
 ![CI](https://github.com/zealmangaba-prog/opspilot-mcp/actions/workflows/ci.yml/badge.svg)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Render-46E3B7?logo=render&logoColor=white)](https://opspilot-mcp-q4s1.onrender.com/)
+
+**Live Demo:** [https://opspilot-mcp-q4s1.onrender.com/](https://opspilot-mcp-q4s1.onrender.com/) | **Health Check:** [`/api/health`](https://opspilot-mcp-q4s1.onrender.com/api/health)
 
 A safety-checked AI co-pilot for incident triage. Given a broken-system ticket and raw logs, **OpsPilot MCP** searches internal Markdown runbooks, drafts a grounded action plan with clickable section citations, and **pauses at a human-in-the-loop (HITL) approval gate** before any write action touches SQLite.
 
@@ -109,6 +112,8 @@ python -m pytest -v
 
 GitHub Actions (`.github/workflows/ci.yml`) runs the full `pytest` suite (with Node.js installed) and verifies the non-root Docker image boots and passes `/api/health` on every push and pull request.
 
-## Demo Hosting Note
+## Live Demo & Hosting Note
+
+Try the deployed app at **[https://opspilot-mcp-q4s1.onrender.com/](https://opspilot-mcp-q4s1.onrender.com/)** (health endpoint: [`/api/health`](https://opspilot-mcp-q4s1.onrender.com/api/health)). Because it runs on Render's Free tier, the first visit after an idle period can take roughly 30–60 seconds to wake up.
 
 On ephemeral free-tier hosts (such as Render Free), SQLite databases and ChromaDB files reset on redeploy or container spin-down, automatically re-seeding the 6 sample incidents and 24 runbook chunks on startup. For persistent production state, mount a persistent disk or point the storage paths at external storage.
